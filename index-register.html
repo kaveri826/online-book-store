@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="hello.js"></script>
+</head>
+<body class="index-register">
+    <br><br>
+    <div>
+        <a href="index-register.html"><button>Register</button></a>
+        <a href="login.html"><button>Login</button></a><br>
+    </div>
+
+    <form action="frameset.html" target="_top" onsubmit="return validateRegisterForm()">
+        <label for="username">UserName:</label>
+        <input type="text" id="username" name="username" required>
+        <br><br>
+        <label for="email">Email:</label>
+        <input type="email" name="email" id="email" required>
+        <br><br>
+        <label for="password">Password:</label>
+        <input type="password" name="password" id="password" required>
+        <br><br>
+        <label for="confirmPassword">Confirm Password:</label>
+        <input type="password" name="confirmPassword" id="confirmPassword" required>
+        <br><br>
+        <label for="gender">Gender:</label>
+        <input type="radio" name="gender" value="female" required> Female
+        <input type="radio" name="gender" value="male" required> Male
+        <br><br>
+        <label for="person">Role:</label>
+        <select name="person" id="person">
+            <option value="Customer">Customer</option>
+            <option value="Seller">Seller</option>
+        </select>
+        <br><br>
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Book Content</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    #searchBox {
+      width: 60%;
+      padding: 8px;
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+
+    .book-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .book-item {
+      flex: 0 0 calc(20% - 10px);
+      text-align: center;
+      text-decoration: none;
+      color: black;
+    }
+
+    .book-item img {
+      width: 100%;
+      height: auto;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      transition: transform 0.2s ease;
+    }
+
+    .book-item img:hover {
+      transform: scale(1.05);
+      border-color: #888;
+    }
+
+    .book-title {
+      margin-top: 5px;
+      font-size: 14px;
+    }
+
+    #noResults {
+      font-weight: bold;
+      color: red;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Explore Books</h1>
+  <input type="text" id="searchBox" placeholder="Search books...">
+
+  <div class="book-grid" id="bookGrid"></div>
+  <div id="noResults" style="display: none;">No results found.</div>
+
+  <script>
+    const books = [
+      { id: "book1", title: "Immortals of Meluha", img: "img/b1.png", genre: "Fantasy" },
+      { id: "book2", title: "Ram: Scion of Ikshvaku", img: "img/b2.png", genre: "Fantasy" },
+      { id: "book3", title: "Sita: Warrior of Mithila", img: "img/b3.png", genre: "Fantasy" },
+      { id: "book4", title: "Oath of the Vayuputras", img: "img/b4.png", genre: "Fantasy" },
+      { id: "book5", title: "It Ends With Us", img: "img/b5.png", genre: "Love" },
+      { id: "book6", title: "Reminders of Him", img: "img/b7.png", genre: "Love" },
+      { id: "book7", title: "Verity", img: "img/b6.png", genre: "Thriller" },
+      { id: "book8", title: "The Silent Patient", img: "img/b8.png", genre: "Thriller" },
+      { id: "book9", title: "Gone Girl", img: "img/b9.png", genre: "Thriller" },
+      { id: "book10", title: "APJ Abdul Kalam :The Missile Man Of India", img: "img/b10.png", genre: "Biography" }
+    ];
+
+    const bookGrid = document.getElementById('bookGrid');
+    const searchBox = document.getElementById('searchBox');
+    const noResults = document.getElementById('noResults');
+
+    let currentGenre = 'All';
+
+    function displayBooks(filter = '') {
+      const query = filter.toLowerCase();
+      bookGrid.innerHTML = '';
+
+      const filtered = books.filter(book => {
+        const matchSearch = book.title.toLowerCase().includes(query);
+        const matchGenre = (currentGenre === 'All') || (book.genre === currentGenre);
+        return matchSearch && matchGenre;
+      });
+
+      if (filtered.length === 0) {
+        noResults.style.display = 'block';
+        return;
+      }
+
+      noResults.style.display = 'none';
+
+      filtered.forEach(book => {
+        const link = document.createElement('a');
+        link.href = `book_details.html?bookId=${book.id}`;
+        link.target = 'content';
+        link.className = 'book-item';
+
+        const img = document.createElement('img');
+        img.src = book.img;
+        img.alt = book.title;
+
+        const title = document.createElement('div');
+        title.className = 'book-title';
+        title.textContent = book.title;
+
+        link.appendChild(img);
+        link.appendChild(title);
+        bookGrid.appendChild(link);
+      });
+    }
+
+    // Search event
+    searchBox.addEventListener('input', () => {
+      displayBooks(searchBox.value);
+    });
+
+    // Genre filter via postMessage
+    window.addEventListener('message', event => {
+      if (event.data.genre) {
+        currentGenre = event.data.genre;
+        displayBooks(searchBox.value);
+      }
+    });
+
+    // Initial load
+    displayBooks();
+  </script>
+</body>
+</html>

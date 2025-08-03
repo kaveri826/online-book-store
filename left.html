@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Left Panel</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 10px;
+    }
+    h2 {
+      margin-top: 20px;
+    }
+    label {
+      display: block;
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+  <h2>Filter by Genre</h2>
+
+  <form>
+    <label><input type="radio" name="genre" value="All" checked onclick="filterGenre('All')"> All</label>
+    <label><input type="radio" name="genre" value="Fantasy" onclick="filterGenre('Fantasy')"> Fantasy</label>
+    <label><input type="radio" name="genre" value="Love" onclick="filterGenre('Love')"> Love</label>
+    <label><input type="radio" name="genre" value="Thriller" onclick="filterGenre('Thriller')"> Thriller</label>
+    <label><input type="radio" name="genre" value="Biography" onclick="filterGenre('Biography')"> Biography</label>
+  </form>
+
+  <script>
+    function filterGenre(genre) {
+      parent.frames['content'].postMessage({ genre }, '*');
+    }
+  </script>
+</body>
+</html>

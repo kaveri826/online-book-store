@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart</title>
+    <style>
+        body { font-size: 14px; font-family: Arial; padding: 10px; }
+        .cart-item {
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+        }
+        .cart-text {
+            flex-grow: 1;
+            padding-right: 10px;
+        }
+        .remove-btn {
+            background-color: red;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+        .checkout-btn {
+            padding: 8px 16px;
+            background-color: #0056b3;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <a href="cart.html"><button>Cart</button></a>
+        <a href="order_details.html"><button>Your Orders</button></a><br>
+    </div>
+    <div id="cartContainer"></div>
+    <button class="checkout-btn" onclick="checkout()">Buy</button>
+
+    <script>
+        function renderCart() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const container = document.getElementById('cartContainer');
+            container.innerHTML = '';
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p>No items in cart.</p>';
+                return;
+            }
+
+            cart.forEach((book, index) => {
+                const div = document.createElement('div');
+                div.className = 'cart-item';
+
+                const text = document.createElement('div');
+                text.className = 'cart-text';
+                text.textContent = `${index + 1}. ${book.description.substring(0, 30)}... - ₹${book.price}`;
+
+                const removeBtn = document.createElement('button');
+                removeBtn.className = 'remove-btn';
+                removeBtn.textContent = 'Remove';
+                removeBtn.onclick = () => removeFromCart(index);
+
+                div.appendChild(text);
+                div.appendChild(removeBtn);
+                container.appendChild(div);
+            });
+        }
+
+        function removeFromCart(indexToRemove) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart.splice(indexToRemove, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCart();
+        }
+
+        function checkout() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            if (cart.length === 0) {
+                alert("Your cart is empty!");
+                return;
+            }
+            parent.frames['content'].location.href = 'checkout.html';
+        }
+
+        renderCart();
+    </script>
+</body>
+</html>

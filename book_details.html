@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Book Details</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="hello.js"></script>
+</head>
+<body class="details">
+
+    <div class="hell"><a href="frameset.html" target="_top"><button>back</button></a></div>
+    <br>
+    <h1>Book Details</h1>
+
+    <img id="bookImg" class="book-image" src="" alt="Book Image" />
+    <p id="description"></p>
+    <p id="price" class="price"></p>
+
+    <div>
+        <button class="btn add-cart" id="addCartBtn">Add to Cart</button>
+        <button class="btn buy-now" id="buyNowBtn">Buy Now</button>
+    </div>
+
+    <p class="message" id="msg"></p>
+    
+    <script>
+        const books = {
+            book1: {
+                img: 'img/b1.png',
+                description: "meluha triology:Amish This is the first book in a trilogy on Shiva, the simple man whose karma re-cast him as our Mahadev, the God of Gods.",
+                price: 299
+            },
+            book2: {
+                img: 'img/b2.png',
+                description: " Begin an epic journey with Amish's latest: the Ram Chandra Series.",
+                price: 299
+            },
+            book3: {
+                img: 'img/b3.png',
+                description: "This is the second book in the Ram Chandra Series. A sequel that takes you back. Back before the beginning.",
+                price: 299
+            },
+            book4: {
+                img: 'img/b4.png',
+                description: "Discover the answer to these mysteries in this concluding part of the bestselling Shiva Trilogy.",
+                price: 299
+            },
+            book5: {
+                img: 'img/b5.png',
+                description: " Colleen Hoover delivers a heart-wrenching story that breaks exciting new ground for her as a writer. Combining a captivating romance with a cast of all-too-human characters, it ends with us is an unforgettable tale of love that comes at the ultimate price.",
+                price: 299
+            },
+            book6: {
+                img: 'img/b6.png',
+                description: " After all, no matter how devoted Jeremy is to his injured wife, a truth this horrifying would make it impossible for him to continue loving her . . .200,000 READERS HAVE ALREADY GIVEN VERITY FIVE STARS'One of the best thrillers I have ever read' *****'Powerful, mind-blowing and emotional' *****'The plot twists and that ending came out of nowhere' *****'There are no words. Bravo' *****'Dark, creepy, and one hundred per cent original' *****'I NEEDED to know how this was going to end' *****'Left me completely speechless' *****",
+                price: 299
+            },
+            book7: {
+                img: 'img/b7.png',
+                description: "Whether you're a curious learner, an adventurous book lover, or someone who enjoys a relaxing story to unwind with, there?s a ALOHI book waiting to be explored. Perfect for readers of all ages and interests, our books also make meaningful gifts for loved ones or valuable additions to any personal library. With every page turned, you'll uncover knowledge, spark creativity, and gain fresh perspectives on the world around you. ALOHI Books ? where every story shines a light on imagination, wisdom, and the joy of reading.",
+                price: 299
+            },
+            book8: {
+                img: 'img/b8.png',
+                description: "Whether you're a curious learner, an adventurous book lover, or someone who enjoys a relaxing story to unwind with, there?s a ALOHI book waiting to be explored. Perfect for readers of all ages and interests, our books also make meaningful gifts for loved ones or valuable additions to any personal library. With every page turned, you'll uncover knowledge, spark creativity, and gain fresh perspectives on the world around you. ALOHI Books ? where every story shines a light on imagination, wisdom, and the joy of reading.",
+                price: 299
+            },
+            book9: {
+                img: 'img/b9.png',
+                description: "Whether you're a curious learner, an adventurous book lover, or someone who enjoys a relaxing story to unwind with, there?s a ALOHI book waiting to be explored. Perfect for readers of all ages and interests, our books also make meaningful gifts for loved ones or valuable additions to any personal library. With every page turned, you'll uncover knowledge, spark creativity, and gain fresh perspectives on the world around you. ALOHI Books ? where every story shines a light on imagination, wisdom, and the joy of reading.",
+                price: 299
+            },
+            book10: {
+                img: 'img/b10.png',
+                description: "Whether you're a curious learner, an adventurous book lover, or someone who enjoys a relaxing story to unwind with, there?s a ALOHI book waiting to be explored. Perfect for readers of all ages and interests, our books also make meaningful gifts for loved ones or valuable additions to any personal library. With every page turned, you'll uncover knowledge, spark creativity, and gain fresh perspectives on the world around you. ALOHI Books ? where every story shines a light on imagination, wisdom, and the joy of reading.",
+                price: 299
+            },
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const bookId = params.get('bookId');
+
+        const bookImg = document.getElementById('bookImg');
+        const descriptionElem = document.getElementById('description');
+        const priceElem=document.getElementById('price');
+        const msg = document.getElementById('msg');
+        const addCartBtn = document.getElementById('addCartBtn');
+        const buyNowBtn = document.getElementById('buyNowBtn');
+        
+        if (bookId && books[bookId]) {
+            bookImg.src = books[bookId].img;
+            bookImg.alt = bookId + " Image";
+            priceElem.textContent = "Price: ₹" + books[bookId].price;
+            descriptionElem.textContent = books[bookId].description;
+        } else {
+            bookImg.alt = "No image provided";
+            descriptionElem.textContent = '';
+            priceElem.textContent = '';
+            msg.style.color = 'red';
+            msg.textContent = "No book found.";
+            addCartBtn.disabled = true;
+            buyNowBtn.disabled = true;
+        }
+
+            addCartBtn.addEventListener('click', () => {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart.push(books[bookId]);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            msg.style.color = 'green';
+            msg.textContent = "Book added to cart!";
+            
+            // Optional: Reload cart frame
+            parent.frames['cart'].location.reload();
+        });
+
+
+            buyNowBtn.addEventListener('click', () => {
+            // Store the selected book as a one-time "directBuy"
+            localStorage.setItem('directBuy', JSON.stringify([books[bookId]]));
+
+            // Redirect to checkout
+            parent.frames['content'].location.href = 'checkout.html?direct=true';
+        });
+
+
+
+    </script>
+
+</body>
+</html>

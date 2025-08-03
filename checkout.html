@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        h2 {
+            margin-bottom: 20px;
+        }
+        .book-item {
+            margin-bottom: 10px;
+        }
+        .total {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .success-msg {
+            margin-top: 20px;
+            color: green;
+            font-weight: bold;
+        }
+        .buy-btn {
+            margin-top: 15px;
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #0056b3;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h2>Your Selected Books</h2>
+    <div id="bookList"></div>
+    <div class="total" id="totalPrice">Total: ₹0</div>
+    <button class="buy-btn" onclick="buyBooks()">Place Order</button>
+    <div class="success-msg" id="successMsg"></div>
+
+    <script>
+        let checkoutItems = [];
+
+        function renderCheckout() {
+            const bookListDiv = document.getElementById('bookList');
+            const totalPriceDiv = document.getElementById('totalPrice');
+            const successMsg = document.getElementById('successMsg');
+            bookListDiv.innerHTML = '';
+            successMsg.textContent = '';
+
+            const params = new URLSearchParams(window.location.search);
+            const isDirect = params.get('direct') === 'true';
+
+            if (isDirect) {
+                checkoutItems = JSON.parse(localStorage.getItem('directBuy')) || [];
+            } else {
+                checkoutItems = JSON.parse(localStorage.getItem('cart')) || [];
+            }
+
+            if (checkoutItems.length === 0) {
+                bookListDiv.innerHTML = '<p>No books selected.</p>';
+                totalPriceDiv.textContent = 'Total: ₹0';
+                return;
+            }
+
+            let total = 0;
+            checkoutItems.forEach((book, index) => {
+                const div = document.createElement('div');
+                div.className = 'book-item';
+                div.textContent = `${index + 1}. ${book.description.substring(0, 50)}... - ₹${book.price}`;
+                bookListDiv.appendChild(div);
+                total += book.price;
+            });
+
+            totalPriceDiv.textContent = 'Total: ₹' + total;
+        }
+
+        function buyBooks() {
+            if (checkoutItems.length === 0) {
+                alert("Nothing to order.");
+                return;
+            }
+
+            // Append to order history
+            let orders = JSON.parse(localStorage.getItem('orders')) || [];
+            orders.push(checkoutItems);
+            localStorage.setItem('orders', JSON.stringify(orders));
+
+            // Clear the correct source
+            const params = new URLSearchParams(window.location.search);
+            const isDirect = params.get('direct') === 'true';
+
+            if (isDirect) {
+                localStorage.removeItem('directBuy');
+            } else {
+                localStorage.setItem('cart', JSON.stringify([]));
+                // Update cart frame if used in frameset
+                if (parent.frames['cart']) {
+                    parent.frames['cart'].location.reload();
+                }
+            }
+
+            // Show success message
+            const msg = document.getElementById('successMsg');
+            msg.textContent = '✅ Your order has been placed successfully!';
+
+            // Redirect to order details after short delay
+            setTimeout(() => {
+                if (parent.frames['content']) {
+                    parent.frames['content'].location.href = 'order_details.html';
+                } else {
+                    window.location.href = 'order_details.html';
+                }
+            }, 1000);
+        }
+
+        // Detect cart changes
+        window.addEventListener('storage', function (event) {
+            if (event.key === 'cart' || event.key === 'directBuy') {
+                renderCheckout();
+            }
+        });
+
+        renderCheckout();
+    </script>
+</body>
+</html>
